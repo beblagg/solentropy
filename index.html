@@ -2,7 +2,7 @@
 <!--
 SolEntropy
 Copyright © 2026 Brandon Blagg. All rights reserved.
-Prototype version 2026.11.13.16:06.
+Prototype version 2026.12.27.14:06.
 Do not copy, distribute, modify, or commercialize without permission.
 -->
 <html lang="en">
@@ -2381,6 +2381,13 @@ Do not copy, distribute, modify, or commercialize without permission.
        0 0 18px rgba(127,214,255,.18);
    }
 
+   /* Identify Blitz redraws during removal */
+    .slot.blitz-redrawn-card,
+    .cell.blitz-redrawn-card {
+      outline: 2px solid rgba(127,214,255,.72);
+      outline-offset: 3px;
+      box-shadow: 0 0 18px rgba(127,214,255,.18);
+    }
 
     .cell.legal {
       background:
@@ -5727,6 +5734,331 @@ Do not copy, distribute, modify, or commercialize without permission.
         padding: 8px;
       }
     }
+    @media (max-width: 900px) {
+      .mode-switch {
+        gap: 2px;
+        padding: 3px;
+      }
+
+      .mode-switch button {
+        padding: 5px 7px;
+      }
+    }
+
+    .blitz-setup-panel {
+      margin: 0 auto 18px;
+      padding: 14px;
+      max-width: 340px;
+      border-radius: 14px;
+      text-align: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      box-sizing: border-box;
+    }
+
+    #blitzSetupTitle {
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    #blitzSetupInstructions {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    #blitzSetupButton {
+      width: 100%;
+    }
+
+    .cell.blitz-remove-selected .card {
+      outline: 4px solid #e6b96c;
+      outline-offset: 2px;
+      transform: translateY(-5px);
+    }
+
+    /* Treat cards as tappable choices during setup. */
+    .blitz-prep .card {
+      touch-action: manipulation;
+    }
+
+    /* Blitz setup redesign */
+
+    .blitz-setup-panel {
+      width: min(340px, 100%);
+      max-width: 100%;
+      padding: 14px;
+      margin: 0 auto 16px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(244,211,94,.25);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .blitz-phase-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .blitz-phase-step {
+      padding: 7px 5px;
+      border-radius: 7px;
+      background: rgba(255,255,255,.055);
+      color: var(--muted-2);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .05em;
+    }
+
+    .blitz-phase-step.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent-line);
+    }
+
+    #blitzSetupTitle {
+      font-size: 17px;
+      font-weight: 900;
+      margin-bottom: 7px;
+    }
+
+    #blitzSetupInstructions {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+      margin-bottom: 13px;
+    }
+
+    .blitz-suit-selections {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-bottom: 13px;
+    }
+
+    .blitz-suit-choice {
+      padding: 9px 2px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 9px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .blitz-suit-choice.is-selected {
+      background: var(--accent-soft);
+      border-color: var(--accent-line);
+    }
+
+    .blitz-remove-selection {
+      padding: 10px;
+      margin-bottom: 13px;
+      border-radius: 9px;
+      color: var(--muted);
+      background: rgba(255,255,255,.05);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .blitz-remove-selection.has-selection {
+      color: var(--accent);
+      border: 1px solid var(--accent-line);
+      background: var(--accent-soft);
+    }
+
+    #blitzSetupButton {
+      width: 100%;
+    }
+    /* Keep the solo grid centered beneath the foundations */
+    #soloGameLayout #grid {
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+
+    /* Compact foundation pile inspection */
+
+    .foundation-peek-dialog {
+      width: min(460px, 100%);
+    }
+
+    .foundation-peek-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .foundation-peek-count {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .foundation-peek-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+
+      font-size: 13px;
+      line-height: 1.65;
+      font-weight: 800;
+    }
+
+    .foundation-peek-part {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 5px;
+      white-space: nowrap;
+    }
+
+    .foundation-peek-arrow {
+      color: var(--muted-2);
+      font-size: 10px;
+      transform: translateY(-1px);
+    }
+
+    .foundation-peek-red {
+      color: #ff9292;
+    }
+
+    .foundation-peek-empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+
+    /* Blitz setup confirmations */
+
+    .blitz-confirm-dialog {
+      width: min(420px, 100%);
+    }
+
+    .blitz-confirm-description {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+    .blitz-confirm-cards {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .blitz-confirm-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      min-width: 70px;
+      padding: 13px 15px;
+      gap: 6px;
+
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      background: rgba(255,255,255,.05);
+    }
+
+    .blitz-confirm-card strong {
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .blitz-confirm-card strong.blitz-confirm-red {
+      color: #ff9292;
+    }
+
+    .blitz-confirm-card small {
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .blitz-confirm-empty {
+      font-size: 13px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .blitz-foundation-redraw {
+      text-decoration: underline;
+      text-decoration-color: rgba(255, 255, 255, 0.35);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+
+    /* Full / Blitz leaderboard mode toggle */
+
+    .leaderboard-mode-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-bottom: 8px;
+    }
+
+    .leaderboard-mode-tabs + .leaderboard-tabs {
+      margin-top: 0;
+    }
+
+
+    /* Daily Blitz leaderboard */
+
+    .blitz-leaderboard .leaderboard-table {
+      font-size: 12px;
+    }
+
+    .blitz-leaderboard .leaderboard-table th,
+    .blitz-leaderboard .leaderboard-table td {
+      padding: 8px 4px;
+    }
+
+    .blitz-setup-display {
+      font-size: 11px;
+      line-height: 1.7;
+      font-weight: 700;
+    }
+
+    .blitz-setup-removed s {
+      color: rgba(255, 255, 255, 0.55);
+      text-decoration-line: line-through;
+      text-decoration-color: rgba(255, 255, 255, 0.95);
+      text-decoration-thickness: 1px;
+    }
+
+    .blitz-setup-token,
+    .blitz-setup-removed {
+      white-space: nowrap;
+    }
+
+    .blitz-setup-divider {
+      color: var(--muted-2);
+    }
+
+    .blitz-hidden-setup {
+      color: var(--muted);
+      font-size: 11px;
+      font-style: italic;
+      white-space: nowrap;
+    }
+
+
+
   </style>
 </head>
 <body>
@@ -5741,6 +6073,14 @@ Do not copy, distribute, modify, or commercialize without permission.
       <button id="dailyModeBtn" onclick="switchGameMode('daily')">
         <span class="desktop-label">Daily</span>
         <span class="mobile-label">📅</span>
+      </button>
+
+      <button
+        id="blitzModeBtn"
+        onclick="switchGameMode('blitz')"
+      >
+        <span class="desktop-label">Blitz</span>
+        <span class="mobile-label">⚡</span>
       </button>
 
       <button
@@ -6159,6 +6499,37 @@ Do not copy, distribute, modify, or commercialize without permission.
 <div id="soloGameLayout" class="layout">
     <div class="board-wrap">
       <div id="boardModeLabel" class="section-label">📅 DAILY SHUFFLE</div>
+      <div
+        id="blitzSetupPanel"
+        class="blitz-setup-panel"
+        style="display: none;"
+      >
+        <div class="blitz-phase-bar">
+          <span id="blitzPhaseSwapStep" class="blitz-phase-step">
+            1 · REDRAW
+          </span>
+          <span id="blitzPhaseRemoveStep" class="blitz-phase-step">
+            2 · REMOVE
+          </span>
+        </div>
+
+        <div id="blitzSetupTitle"></div>
+        <div id="blitzSetupInstructions"></div>
+
+        <div id="blitzSuitSelections" class="blitz-suit-selections">
+          <span class="blitz-suit-choice" data-blitz-suit="♠">_♠</span>
+          <span class="blitz-suit-choice" data-blitz-suit="♣">_♣</span>
+          <span class="blitz-suit-choice" data-blitz-suit="♦">_♦</span>
+          <span class="blitz-suit-choice" data-blitz-suit="♥">_♥</span>
+        </div>
+
+        <button
+          id="blitzSetupButton"
+          onclick="requestBlitzSetupConfirmation()"
+        >
+          Confirm Redraws
+        </button>
+      </div>
       <div id="foundations" class="foundations"></div>
       <!--<div class="section-label">Grid</div>-->
       <div id="grid" class="grid"></div>
@@ -6907,6 +7278,18 @@ Do not copy, distribute, modify, or commercialize without permission.
 
     <div class="tutorial-slide-title">Leaderboards</div>
 
+    <div class="leaderboard-tabs leaderboard-mode-tabs">
+      <button id="fullLeaderboardModeTab"
+              onclick="setLeaderboardMode('full')">
+        Full
+      </button>
+
+      <button id="blitzLeaderboardModeTab"
+              onclick="setLeaderboardMode('blitz')">
+        Blitz ⚡
+      </button>
+    </div>
+
     <div class="leaderboard-tabs">
       <button id="dailyLeaderboardTab" onclick="setLeaderboardView('daily')">Daily</button>
       <button id="streakLeaderboardTab" onclick="setLeaderboardView('streaks')">Streaks</button>
@@ -6942,6 +7325,76 @@ Do not copy, distribute, modify, or commercialize without permission.
 
   </div>
 </div>
+
+
+<div id="foundationPeekModal"
+     class="tutorial-modal"
+     onclick="if (event.target === this) closeFoundationPeek()">
+
+  <div class="tutorial-content foundation-peek-dialog">
+
+    <div class="foundation-peek-heading">
+      <div class="tutorial-slide-title"
+           id="foundationPeekTitle">
+        Foundation A
+      </div>
+
+      <span id="foundationPeekCount"
+            class="foundation-peek-count">
+      </span>
+    </div>
+
+    <div id="foundationPeekFlow"
+         class="foundation-peek-flow">
+    </div>
+
+    <div class="tutorial-controls">
+      <button class="secondary"
+              onclick="closeFoundationPeek()">
+        Close
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<div id="blitzConfirmModal"
+   class="tutorial-modal"
+   onclick="if (event.target === this) closeBlitzConfirmation()">
+
+<div class="tutorial-content blitz-confirm-dialog">
+
+  <div class="tutorial-slide-title"
+       id="blitzConfirmTitle">
+    Confirm Selection
+  </div>
+
+  <p id="blitzConfirmDescription"
+     class="blitz-confirm-description">
+  </p>
+
+  <div id="blitzConfirmCards"
+       class="blitz-confirm-cards">
+  </div>
+
+  <div class="tutorial-controls">
+
+    <button class="secondary"
+            onclick="closeBlitzConfirmation()">
+      Cancel
+    </button>
+
+    <button id="blitzConfirmButton"
+            onclick="confirmBlitzSetup()">
+      Confirm
+    </button>
+
+  </div>
+
+</div>
+</div>
+
 
   <div id="completionModal" class="tutorial-modal">
   <div class="tutorial-content">
@@ -6991,6 +7444,20 @@ Do not copy, distribute, modify, or commercialize without permission.
     let originalShuffle = [];
     let gameMode = localStorage.getItem("entropy.gameMode") || "daily";
     let loadedSoloMode = null;
+    // Blitz-specific state
+    let blitzPhase = "swap";
+    let blitzReserve = {};
+    let blitzSwaps = {};
+    let blitzRemoval = null;
+    let blitzSeed = null;
+    let blitzRecoveredSummaryOnly = false;
+    let blitzOtherLeaderboardData = {
+      streaks: [],
+      average: []
+    };
+
+    let blitzOtherLeaderboardLoaded = false;
+    let blitzOtherLeaderboardLoading = false;
     let activeRandomSeed =
       localStorage.getItem("entropy.activeRandomSeed") || generateShuffleCode();
     let randomSeedMode =
@@ -7021,6 +7488,11 @@ Do not copy, distribute, modify, or commercialize without permission.
     };
     let leaderboardDate = currentDailySeed();
     let leaderboardView = "daily";
+    let leaderboardMode = "full";
+    let blitzLeaderboardDate = currentDailySeed();
+    let blitzLeaderboardRows = [];
+    let blitzLeaderboardLoadedDate = null;
+    let blitzLeaderboardRequestId = 0;
     let leaderboardStatsUpdateChain = Promise.resolve();
     let dailySummary = {
       played: 0,
@@ -7097,9 +7569,10 @@ Do not copy, distribute, modify, or commercialize without permission.
 
 
       await ensurePlayerProfile();
-
+      prepareBlitzStreakForDate();
       await syncPendingDailyResults();
       await syncPendingSoloRuns();
+      await syncPendingBlitzResults();
     }
 
     async function ensurePlayerProfile() {
@@ -7115,7 +7588,7 @@ Do not copy, distribute, modify, or commercialize without permission.
       const { data: existing, error: fetchError } = await supabaseClient
         .from("players")
         .select(
-          "id, active_streak, best_streak"
+          "id, active_streak, best_streak, blitz_active_streak, blitz_best_streak, blitz_last_started_seed, blitz_last_completed_seed"
         )
         .eq("id", currentPlayer.id)
         .maybeSingle();
@@ -7134,7 +7607,19 @@ Do not copy, distribute, modify, or commercialize without permission.
             profileStats.bestDailyPerfectStreak || 0,
             existing.best_streak || 0
           );
+        profileStats.blitzActiveStreak =
+          existing.blitz_active_streak || 0;
 
+        profileStats.blitzBestStreak =
+          Math.max(
+            profileStats.blitzBestStreak || 0,
+            existing.blitz_best_streak || 0
+          );
+        profileStats.blitzLastStartedSeed =
+          existing.blitz_last_started_seed || null;
+
+        profileStats.blitzLastCompletedSeed =
+          existing.blitz_last_completed_seed || null;
         saveProfileStats();
 
         return;
@@ -7187,6 +7672,213 @@ Do not copy, distribute, modify, or commercialize without permission.
         scores
       };
     }
+
+
+    function restoreCompletedBlitzResult(result, seed) {
+      loadedSoloMode = "blitz";
+
+      blitzSeed = seed;
+      blitzPhase = "play";
+      blitzSwaps = result.swaps || {};
+      blitzRemoval = result.removal || null;
+      blitzReserve = {};
+
+      const finalState = result.final_state;
+
+      const hasFullBoard =
+        Array.isArray(finalState?.grid) &&
+        finalState.grid.length === 4 &&
+        finalState.grid.every(row =>
+          Array.isArray(row) && row.length === 4
+        ) &&
+        Array.isArray(finalState?.foundations) &&
+        finalState.foundations.length === 4 &&
+        finalState.foundations.reduce(
+          (n, stack) => n + stack.length, 0
+        ) === 19;
+
+      // Older Blitz results have no saved final board.
+      blitzRecoveredSummaryOnly = !hasFullBoard;
+
+      grid = hasFullBoard
+        ? finalState.grid.map(row =>
+            row.map(cardFromRecordedText)
+          )
+        : Array.from(
+            { length: 4 },
+            () => Array(4).fill(null)
+          );
+
+      foundations = hasFullBoard
+        ? finalState.foundations.map(stack =>
+            stack.map(cardFromRecordedText)
+          )
+        : Array.from(
+            { length: 4 },
+            () => []
+          );
+
+      originalLayout = hasFullBoard
+        ? finalState.original_layout || []
+        : [];
+
+      originalShuffle = hasFullBoard
+        ? finalState.original_shuffle || []
+        : [];
+
+      firstPlacement = hasFullBoard
+        ? finalState.first_placement || null
+        : null;
+
+      entropyProfile = hasFullBoard
+        ? finalState.entropy_profile || {}
+        : {};
+
+      deck = [];
+      drawPile = [];
+
+      score = Number(result.score);
+      moves = Number(result.moves);
+
+      selected = null;
+      history = [];
+      logEntries = [];
+
+      undoSnapshot = null;
+      undoAvailable = false;
+      usedUnlimitedUndoThisRun = false;
+
+      activeSoloRunId = crypto.randomUUID();
+      runCompleted = true;
+
+      render();
+    }
+
+
+    async function reconcileCurrentBlitzRun() {
+      if (gameMode !== "blitz") return;
+
+      const seed = currentDailySeed();
+      const playerId = currentPlayer?.id;
+
+      if (!playerId) {
+        if (
+          loadedSoloMode !== "blitz" ||
+          blitzSeed !== seed
+        ) {
+          if (!loadActiveRun("blitz")) {
+            newBlitzGame();
+          }
+        }
+
+        return;
+      }
+
+      const { data, error } = await supabaseClient.rpc(
+        "get_my_blitz_result",
+        { p_seed: seed }
+      );
+
+      // Don't let a delayed response overwrite
+      // another mode, date, or player profile.
+      if (
+        gameMode !== "blitz" ||
+        currentDailySeed() !== seed ||
+        currentPlayer?.id !== playerId
+      ) {
+        return;
+      }
+
+      if (error) {
+        console.error(
+          "Blitz recovery lookup failed:",
+          error
+        );
+
+      } else if (data?.length) {
+        const result = data[0];
+
+        // A matching local completed game can retain
+        // its move log and full board, even if it's
+        // an older result without server board data.
+        let localMatches = false;
+
+        try {
+          const saved = JSON.parse(
+            localStorage.getItem(
+              activeRunKey("blitz")
+            ) || "null"
+          );
+
+          localMatches =
+            saved?.gameMode === "blitz" &&
+            saved.runCompleted === true &&
+            saved.blitzSeed === seed &&
+            (
+              !saved.blitzPlayerId ||
+              saved.blitzPlayerId === playerId
+            ) &&
+            Number(saved.score) === Number(result.score) &&
+            Number(saved.moves) === Number(result.moves) &&
+            saved.foundations?.reduce(
+              (n, stack) => n + stack.length, 0
+            ) === 19;
+
+        } catch (err) {
+          console.warn(
+            "Could not compare saved Blitz:",
+            err
+          );
+        }
+
+        const matchingGameAlreadyLoaded =
+          localMatches &&
+          loadedSoloMode === "blitz" &&
+          blitzSeed === seed &&
+          runCompleted &&
+          !blitzRecoveredSummaryOnly &&
+          Number(score) === Number(result.score) &&
+          Number(moves) === Number(result.moves);
+
+        if (!matchingGameAlreadyLoaded) {
+          if (localMatches) {
+            loadActiveRun("blitz");
+          } else {
+            restoreCompletedBlitzResult(
+              result,
+              seed
+            );
+          }
+        }
+
+        if (
+          profileStats.blitzLastCompletedSeed !== seed
+        ) {
+          profileStats.blitzLastCompletedSeed = seed;
+          saveProfileStats();
+          updatePlayerLeaderboardStats();
+        }
+
+        setMessage(
+          "Today's Blitz is already complete."
+        );
+
+        return;
+      }
+
+      // No completed result on the server.
+      // Resume a local run only when necessary,
+      // preserving Undo on focus and tab changes.
+      if (
+        loadedSoloMode !== "blitz" ||
+        blitzSeed !== seed
+      ) {
+        if (!loadActiveRun("blitz")) {
+          newBlitzGame();
+        }
+      }
+    }
+
 
     async function reconcileCurrentDailyRun() {
       if (gameMode !== "daily") return;
@@ -7854,6 +8546,9 @@ Do not copy, distribute, modify, or commercialize without permission.
 
 
   function completedSoloRunPayload() {
+    if (gameMode === "blitz") {
+      return null;
+    }
     if (
       !currentPlayer ||
       !activeSoloRunId
@@ -8318,6 +9013,9 @@ function startSoloRunRecorder() {
 function recordSoloRunAction(
   action
 ) {
+  if (gameMode === "blitz") {
+    return;
+  }
   if (!activeSoloRunId) {
     return;
   }
@@ -8333,6 +9031,127 @@ function recordSoloRunAction(
 
   saveSoloRunRecorder();
 }
+
+
+const PENDING_BLITZ_RESULTS_KEY =
+  "solentropy.pendingBlitzResults.v1";
+
+function loadPendingBlitzResults() {
+  try {
+    return JSON.parse(
+      localStorage.getItem(
+        PENDING_BLITZ_RESULTS_KEY
+      ) || "[]"
+    );
+  } catch (err) {
+    return [];
+  }
+}
+
+function savePendingBlitzResults(results) {
+  localStorage.setItem(
+    PENDING_BLITZ_RESULTS_KEY,
+    JSON.stringify(results)
+  );
+}
+
+function queuePendingBlitzResult(payload) {
+  const pending = loadPendingBlitzResults()
+    .filter(result =>
+      !(
+        result.player_id === payload.player_id &&
+        result.blitz_seed === payload.blitz_seed
+      )
+    );
+
+  pending.push(payload);
+  savePendingBlitzResults(pending);
+}
+
+function completedBlitzPayload() {
+  if (
+    gameMode !== "blitz" ||
+    blitzPhase !== "play" ||
+    !runCompleted ||
+    completedFoundationCardCount() !== 19 ||
+    !currentPlayer ||
+    !blitzRemoval?.card
+  ) {
+    return null;
+  }
+
+  return {
+    player_id: currentPlayer.id,
+    blitz_seed: blitzSeed || currentDailySeed(),
+    score,
+    moves,
+
+    swaps: blitzSwaps,
+    removal: blitzRemoval,
+
+    final_state: {
+      grid: grid.map(row =>
+        row.map(card =>
+          card ? cardText(card) : null
+        )
+      ),
+
+      foundations: foundations.map(stack =>
+        stack.map(cardText)
+      ),
+
+      original_layout: originalLayout,
+      original_shuffle: originalShuffle,
+      first_placement: firstPlacement,
+      entropy_profile: entropyProfile
+    }
+
+  };
+}
+
+async function submitBlitzResult(payload) {
+  if (!payload?.player_id) return false;
+
+  const { error } = await supabaseClient
+    .from("blitz_results")
+    .insert(payload);
+
+  // An existing result stays official.
+  if (error && error.code !== "23505") {
+    console.error(
+      "Blitz submission failed:",
+      error
+    );
+
+    queuePendingBlitzResult(payload);
+    return false;
+  }
+
+  // Clear any successfully submitted
+  // or duplicate pending result.
+  const pending = loadPendingBlitzResults()
+    .filter(result =>
+      !(
+        result.player_id === payload.player_id &&
+        result.blitz_seed === payload.blitz_seed
+      )
+    );
+
+  savePendingBlitzResults(pending);
+
+  return true;
+}
+
+async function syncPendingBlitzResults() {
+  if (!currentPlayer) return;
+
+  for (const payload of loadPendingBlitzResults()) {
+    if (payload.player_id === currentPlayer.id) {
+      await submitBlitzResult(payload);
+    }
+  }
+}
+
 
 async function submitDailyResult(
   result = null
@@ -8477,6 +9296,13 @@ async function submitDailyResult(
       const payload = {
         active_streak: profileStats.currentDailyPerfectStreak || 0,
         best_streak: profileStats.bestDailyPerfectStreak || 0,
+        blitz_active_streak: profileStats.blitzActiveStreak || 0,
+        blitz_best_streak: profileStats.blitzBestStreak || 0,
+        blitz_last_started_seed:
+          profileStats.blitzLastStartedSeed || null,
+
+        blitz_last_completed_seed:
+          profileStats.blitzLastCompletedSeed || null,
         updated_at: new Date().toISOString()
       };
 
@@ -8677,6 +9503,9 @@ async function submitDailyResult(
 
     async function openLeaderboardModal() {
       leaderboardDate = currentDailySeed();
+      blitzLeaderboardDate = currentDailySeed();
+      blitzLeaderboardLoadedDate = null;
+      blitzOtherLeaderboardLoaded = false;
       await syncPendingDailyResults();
       const content = document.getElementById("leaderboardContent");
       content.innerHTML = "Loading leaderboards...";
@@ -8699,7 +9528,70 @@ async function submitDailyResult(
       dailySummary = summary;
 
       setLeaderboardView("daily");
+
+      setLeaderboardMode(
+        gameMode === "blitz" ? "blitz" : "full"
+      );
     }
+
+
+    function refreshLeaderboardSelection() {
+      if (leaderboardMode !== "blitz") {
+        renderLeaderboardView();
+        return;
+      }
+
+      if (leaderboardView === "daily") {
+        if (
+          blitzLeaderboardLoadedDate !==
+          blitzLeaderboardDate
+        ) {
+          loadBlitzLeaderboardDate();
+        } else {
+          renderLeaderboardView();
+        }
+
+        return;
+      }
+
+      if (!blitzOtherLeaderboardLoaded) {
+        if (!blitzOtherLeaderboardLoading) {
+          loadBlitzOtherLeaderboards();
+        } else {
+          renderLeaderboardView();
+        }
+
+        return;
+      }
+
+      renderLeaderboardView();
+    }
+
+
+    function setLeaderboardMode(mode) {
+      if (mode !== "full" && mode !== "blitz") {
+        return;
+      }
+
+      leaderboardMode = mode;
+
+      document
+        .getElementById("fullLeaderboardModeTab")
+        ?.classList.toggle(
+          "active",
+          mode === "full"
+        );
+
+      document
+        .getElementById("blitzLeaderboardModeTab")
+        ?.classList.toggle(
+          "active",
+          mode === "blitz"
+        );
+
+        refreshLeaderboardSelection();
+    }
+
 
     function setLeaderboardView(view) {
       leaderboardView = view;
@@ -8716,11 +9608,256 @@ async function submitDailyResult(
         .getElementById("averageLeaderboardTab")
         ?.classList.toggle("active", view === "average");
 
-      renderLeaderboardView();
+      refreshLeaderboardSelection();
     }
 
     function renderLeaderboardView() {
       const content = document.getElementById("leaderboardContent");
+
+
+      if (leaderboardMode === "blitz") {
+
+
+        if (leaderboardView !== "daily") {
+
+          if (!blitzOtherLeaderboardLoaded) {
+            content.innerHTML =
+              "<div class='daily-summary'>Loading Blitz rankings...</div>";
+            return;
+          }
+
+          // ==================================
+          // BLITZ STREAKS
+          // ==================================
+
+          if (leaderboardView === "streaks") {
+            const board = leaderboardWithCurrentPlayer(
+              blitzOtherLeaderboardData.streaks,
+              row => row.id
+            );
+
+            const rows = board.topTen.map((row, index) =>
+              leaderboardRow(index + 1, row.id, [
+                playerName(row),
+                streakLeaderboardValue(row)
+              ])
+            );
+
+            if (!board.alreadyVisible && board.currentRow) {
+              rows.push(`
+                <tr class="leaderboard-gap">
+                  <td colspan="3"></td>
+                </tr>
+              `);
+
+              rows.push(
+                leaderboardRow(
+                  board.currentRank,
+                  board.currentRow.id,
+                  [
+                    playerName(board.currentRow),
+                    streakLeaderboardValue(board.currentRow)
+                  ]
+                )
+              );
+            }
+
+            content.innerHTML = `
+              <div class="profile-section-title">
+                ⚡ Longest +0 Streak
+              </div>
+
+              ${leaderboardTable(
+                ["User", "Streak"],
+                rows,
+                "No Blitz streaks recorded yet."
+              )}
+            `;
+
+            return;
+          }
+
+          // ==================================
+          // BLITZ AVERAGE ENTROPY
+          // ==================================
+
+          if (leaderboardView === "average") {
+            const board = leaderboardWithCurrentPlayer(
+              blitzOtherLeaderboardData.average,
+              row => row.id
+            );
+
+            const rows = board.topTen.map((row, index) =>
+              leaderboardRow(index + 1, row.id, [
+                playerName(row),
+                row.average_entropy.toFixed(2),
+                row.completed_dailies
+              ])
+            );
+
+            if (!board.alreadyVisible && board.currentRow) {
+              rows.push(`
+                <tr class="leaderboard-gap">
+                  <td colspan="4"></td>
+                </tr>
+              `);
+
+              rows.push(
+                leaderboardRow(
+                  board.currentRank,
+                  board.currentRow.id,
+                  [
+                    playerName(board.currentRow),
+                    board.currentRow.average_entropy.toFixed(2),
+                    board.currentRow.completed_dailies
+                  ]
+                )
+              );
+            }
+
+            content.innerHTML = `
+              <div class="profile-section-title">
+                ⚡ Best Average Entropy
+              </div>
+
+              ${leaderboardTable(
+                ["User", "Avg Entropy", "# Games"],
+                rows,
+                "Complete 10 Daily Blitz games to qualify."
+              )}
+            `;
+
+            return;
+          }
+        }
+
+
+        const today = currentDailySeed();
+        const isLoading =
+          blitzLeaderboardLoadedDate !== blitzLeaderboardDate;
+
+        if (isLoading) {
+          content.innerHTML =
+            "<div class='daily-summary'>Loading Blitz leaderboard...</div>";
+          return;
+        }
+
+        // Reveal setups for past dates, or when
+        // the current player completed this date.
+        const hasCompletedDate =
+          blitzLeaderboardRows.some(
+            row => row.player_id === currentPlayer?.id
+          );
+
+        const showSetup =
+          blitzLeaderboardDate < today ||
+          hasCompletedDate;
+
+        const setupCell = row => {
+          if (!showSetup) {
+            return "<span class='blitz-hidden-setup'>Play to Reveal</span>";
+          }
+
+          return blitzLeaderboardSetupHtml(
+            row.swaps,
+            row.removal
+          );
+        };
+
+        const board = leaderboardWithCurrentPlayer(
+          blitzLeaderboardRows,
+          row => row.player_id
+        );
+
+        const rows = board.topTen.map((row, index) =>
+          leaderboardRow(index + 1, row.player_id, [
+            playerName(row),
+            row.score,
+            setupCell(row)
+          ])
+        );
+
+        if (!board.alreadyVisible && board.currentRow) {
+          rows.push(`
+            <tr class="leaderboard-gap">
+              <td colspan="4"></td>
+            </tr>
+          `);
+
+          rows.push(
+            leaderboardRow(
+              board.currentRank,
+              board.currentRow.player_id,
+              [
+                playerName(board.currentRow),
+                board.currentRow.score,
+                setupCell(board.currentRow)
+              ]
+            )
+          );
+        }
+
+        // Daily summary statistics.
+        const scores = blitzLeaderboardRows
+          .map(row => Number(row.score))
+          .sort((a, b) => a - b);
+
+        const played = scores.length;
+
+        const average = played
+          ? (
+              scores.reduce((sum, value) => sum + value, 0)
+              / played
+            ).toFixed(2)
+          : "—";
+
+        const median = !played
+          ? "—"
+          : played % 2
+            ? scores[Math.floor(played / 2)]
+            : (
+                scores[played / 2 - 1] +
+                scores[played / 2]
+              ) / 2;
+
+        content.innerHTML = `
+          <div class="daily-leaderboard-header">
+            <button onclick="changeBlitzLeaderboardDate(-1)">
+              ‹
+            </button>
+
+            <span>
+              ⚡ Daily Blitz • ${formatSeedDate(blitzLeaderboardDate)}
+            </span>
+
+            <button
+              onclick="changeBlitzLeaderboardDate(1)"
+              ${blitzLeaderboardDate >= today ? "disabled" : ""}
+            >
+              ›
+            </button>
+          </div>
+
+          <div class="daily-summary">
+            Played: ${played.toLocaleString()}
+            &nbsp;|&nbsp;
+            Avg: ${average}
+            &nbsp;|&nbsp;
+            Median: ${median}
+          </div>
+
+          <div class="blitz-leaderboard">
+            ${leaderboardTable(
+              ["User", "Entropy", "Setup"],
+              rows,
+              "No completed Blitz games for this date yet."
+            )}
+          </div>
+        `;
+
+        return;
+      }
+
 
       if (leaderboardView === "daily") {
         const board = leaderboardWithCurrentPlayer(
@@ -8927,28 +10064,233 @@ async function submitDailyResult(
         });
     }
 
+
+    async function loadBlitzStreaksLeaderboard() {
+      const { data, error } = await supabaseClient
+        .from("players")
+        .select(
+          "id, display_name, blitz_active_streak, blitz_best_streak"
+        )
+        .gt("blitz_best_streak", 0)
+        .order("blitz_best_streak", {
+          ascending: false
+        })
+        .limit(1000);
+
+      if (error) {
+        console.error(
+          "Blitz streak leaderboard failed:",
+          error
+        );
+        return [];
+      }
+
+      // Reuse the same field names as Full
+      // so the existing display helper works.
+      return (data || []).map(row => ({
+        ...row,
+        active_streak: Number(
+          row.blitz_active_streak || 0
+        ),
+        best_streak: Number(
+          row.blitz_best_streak || 0
+        )
+      }));
+    }
+
+    async function loadBlitzAverageLeaderboard() {
+      const { data, error } = await supabaseClient
+        .rpc("get_blitz_average_entropy_leaderboard");
+
+      if (error) {
+        console.error(
+          "Blitz average leaderboard failed:",
+          error
+        );
+        return [];
+      }
+
+      return (data || []).map(row => ({
+        ...row,
+        completed_dailies: Number(
+          row.completed_dailies
+        ),
+        total_entropy: Number(
+          row.total_entropy
+        ),
+        total_moves: Number(
+          row.total_moves
+        ),
+        average_entropy: Number(
+          row.average_entropy
+        ),
+        average_moves: Number(
+          row.average_moves
+        )
+      }));
+    }
+
+    async function loadBlitzOtherLeaderboards() {
+      if (blitzOtherLeaderboardLoading) {
+        return;
+      }
+
+      blitzOtherLeaderboardLoading = true;
+
+      if (
+        leaderboardMode === "blitz" &&
+        leaderboardView !== "daily"
+      ) {
+        renderLeaderboardView();
+      }
+
+      try {
+        const [streaks, average] = await Promise.all([
+          loadBlitzStreaksLeaderboard(),
+          loadBlitzAverageLeaderboard()
+        ]);
+
+        blitzOtherLeaderboardData = {
+          streaks,
+          average
+        };
+
+        blitzOtherLeaderboardLoaded = true;
+      } finally {
+        blitzOtherLeaderboardLoading = false;
+      }
+
+      if (
+        leaderboardMode === "blitz" &&
+        leaderboardView !== "daily"
+      ) {
+        renderLeaderboardView();
+      }
+    }
+
+
+    async function loadBlitzLeaderboardDate() {
+      const requestedDate = blitzLeaderboardDate;
+      const requestId = ++blitzLeaderboardRequestId;
+
+      blitzLeaderboardLoadedDate = null;
+
+      if (
+        leaderboardMode === "blitz" &&
+        leaderboardView === "daily"
+      ) {
+        renderLeaderboardView();
+      }
+
+      // Submit any locally completed results first.
+      try {
+        await syncPendingBlitzResults();
+      } catch (err) {
+        console.warn("Blitz pending sync failed:", err);
+      }
+
+      const { data, error } = await supabaseClient
+        .rpc("get_blitz_leaderboard", {
+          p_seed: requestedDate
+        });
+
+      // Ignore an older response if the player
+      // has navigated to another date.
+      if (
+        requestId !== blitzLeaderboardRequestId ||
+        requestedDate !== blitzLeaderboardDate
+      ) {
+        return;
+      }
+
+      if (error) {
+        console.error(
+          "Blitz leaderboard load failed:",
+          error
+        );
+
+        blitzLeaderboardRows = [];
+      } else {
+        blitzLeaderboardRows = data || [];
+      }
+
+      blitzLeaderboardLoadedDate = requestedDate;
+
+      if (
+        leaderboardMode === "blitz" &&
+        leaderboardView === "daily"
+      ) {
+        renderLeaderboardView();
+      }
+    }
+
+    function changeBlitzLeaderboardDate(days) {
+      const [year, month, day] =
+        blitzLeaderboardDate.split("-").map(Number);
+
+      const date = new Date(
+        Date.UTC(year, month - 1, day)
+      );
+
+      date.setUTCDate(date.getUTCDate() + days);
+
+      const nextDate = date.toISOString().slice(0, 10);
+
+      if (nextDate > currentDailySeed()) {
+        return;
+      }
+
+      blitzLeaderboardDate = nextDate;
+
+      loadBlitzLeaderboardDate();
+    }
+
+
     function changeLeaderboardDate(days) {
       const [year, month, day] =
         leaderboardDate.split("-").map(Number);
 
-      const date = new Date(year, month - 1, day);
+      const date = new Date(
+        Date.UTC(year, month - 1, day)
+      );
 
-      date.setDate(date.getDate() + days);
+      date.setUTCDate(date.getUTCDate() + days);
 
-      leaderboardDate = date.toISOString().slice(0, 10);
+      const nextDate =
+        date.toISOString().slice(0, 10);
+
+      // Prevent navigating into future dates.
+      if (nextDate > currentDailySeed()) {
+        return;
+      }
+
+      leaderboardDate = nextDate;
 
       loadLeaderboardDate();
     }
 
-    async function loadLeaderboardDate() {
-      leaderboardData.daily =
-        await loadDailyLeaderboard(leaderboardDate);
 
-      dailySummary =
-        await loadDailySummary(leaderboardDate);
+
+    async function loadLeaderboardDate() {
+      const requestedDate = leaderboardDate;
+
+      const [daily, summary] = await Promise.all([
+        loadDailyLeaderboard(requestedDate),
+        loadDailySummary(requestedDate)
+      ]);
+
+      // Ignore results from an earlier request
+      // if the player has changed dates.
+      if (requestedDate !== leaderboardDate) {
+        return;
+      }
+
+      leaderboardData.daily = daily;
+      dailySummary = summary;
 
       renderLeaderboardView();
     }
+
 
 
       async function loadDailySummary(seed = leaderboardDate) {
@@ -9046,7 +10388,10 @@ async function submitDailyResult(
         totalEntropy: 0,
         longestStreak: 0,
         dailyEntropyScores: [],
-
+        blitzActiveStreak: 0,
+        blitzBestStreak: 0,
+        blitzLastStartedSeed: null,
+        blitzLastCompletedSeed: null,
         currentDailyPerfectStreak: 0,
         bestDailyPerfectStreak: 0,
         lastDailyStartedSeed: null,
@@ -9134,8 +10479,13 @@ async function submitDailyResult(
     }
 
     function confirmNewGame() {
-      if (gameMode === "daily") {
-        setMessage("Daily Shuffle can only be played once per day.");
+      if (
+        gameMode === "daily" ||
+        gameMode === "blitz"
+      ) {
+        setMessage(
+          "Daily modes can only be played once per day."
+        );
         return;
       }
 
@@ -9155,7 +10505,19 @@ async function submitDailyResult(
     function checkRunCompletion() {
       if (runCompleted) return;
 
-      if (completedFoundationCardCount() !== 52) return;
+      if (
+        gameMode === "blitz" &&
+        blitzPhase !== "play"
+      ) {
+        return;
+      }
+
+      const target =
+        gameMode === "blitz" ? 19 : 52;
+
+      if (completedFoundationCardCount() !== target) {
+        return;
+      }
 
       runCompleted = true;
 
@@ -9164,7 +10526,12 @@ async function submitDailyResult(
       // snapshot from surviving completion.
       saveActiveRun();
 
-      if (gameMode === "daily") {
+      if (gameMode === "blitz") {
+        setMessage(
+          `Blitz complete! Final Entropy: ${score}.`
+        );
+
+      } else if (gameMode === "daily") {
         profileStats.completedRuns += 1;
         profileStats.totalEntropy += score;
         profileStats.totalMoves += moves;
@@ -9226,6 +10593,23 @@ async function submitDailyResult(
         submitSoloRun(
           completedSoloRun
         );
+      }
+      if (gameMode === "blitz") {
+        profileStats.blitzLastCompletedSeed =
+          blitzSeed || currentDailySeed();
+
+        saveProfileStats();
+        updatePlayerLeaderboardStats();
+        const payload = completedBlitzPayload();
+
+        if (payload) {
+          queuePendingBlitzResult(payload);
+          submitBlitzResult(payload);
+        } else {
+          console.warn(
+            "Blitz completed without a valid submission payload."
+          );
+        }
       }
       render();
       openCompletionModal();
@@ -14219,6 +15603,653 @@ async function leaveInactiveVersusMatch() {
       return a;
     }
 
+
+    function newBlitzGame() {
+      loadedSoloMode = "blitz";
+      activeSoloRunId = crypto.randomUUID();
+
+      const seed = currentDailySeed();
+      blitzSeed = seed;
+      blitzRecoveredSummaryOnly = false;
+      prepareBlitzStreakForDate(seed);
+
+      // Everyone gets the same daily
+      // shuffled deck.
+      const shuffled = seededShuffle(
+        makeDeck(),
+        `blitz:${seed}`
+      );
+
+      // Begin with exactly one card
+      // of each suit in the foundations.
+      const starters = SUITS.map(suit =>
+        shuffled.find(card => card.suit === suit)
+      );
+
+      const starterIds = new Set(
+        starters.map(card => card.id)
+      );
+
+      const remaining = shuffled.filter(
+        card => !starterIds.has(card.id)
+      );
+
+      // Count each foundation card.
+      const suitCounts = Object.fromEntries(
+        SUITS.map(suit => [suit, 1])
+      );
+
+      const gridCards = [];
+
+      // Deal 16 grid cards, ensuring
+      // every suit retains at least one
+      // unused card for the redraw phase.
+      for (const card of remaining) {
+        if (gridCards.length === 16) break;
+
+        if (suitCounts[card.suit] >= 12) {
+          continue;
+        }
+
+        gridCards.push(card);
+        suitCounts[card.suit]++;
+      }
+
+      const gridIds = new Set(
+        gridCards.map(card => card.id)
+      );
+
+      // Ordered, deterministic reserves
+      // for the four suits.
+      blitzReserve = Object.fromEntries(
+        SUITS.map(suit => [
+          suit,
+          remaining.filter(card =>
+            card.suit === suit &&
+            !gridIds.has(card.id)
+          )
+        ])
+      );
+
+      // Four occupied foundations.
+      foundations = starters.map(card => [
+        card
+      ]);
+
+      // All sixteen grid spaces occupied.
+      grid = Array.from(
+        { length: 4 },
+        (_, r) => gridCards.slice(
+          r * 4,
+          r * 4 + 4
+        )
+      );
+
+      // Blitz has no draw pile.
+      deck = [];
+      drawPile = [];
+
+      // Reset gameplay state.
+      selected = null;
+      score = 0;
+      moves = 0;
+      history = [];
+      logEntries = [];
+      firstPlacement = null;
+      entropyProfile = {};
+      undoSnapshot = null;
+      undoAvailable = false;
+      usedUnlimitedUndoThisRun = false;
+      runCompleted = false;
+
+      // Setup starts with redraws.
+      blitzPhase = "swap";
+      blitzSwaps = {};
+      blitzRemoval = null;
+
+      originalShuffle = shuffled.map(cardText);
+      originalLayout = grid.map(row =>
+        row.map(cardText)
+      );
+
+      setMessage(
+        "Blitz: Select up to one card per suit to redraw."
+      );
+
+      render();
+    }
+
+
+    function blitzCardAt(location) {
+      if (location.kind === "foundation") {
+        const stack = foundations[location.index];
+        return stack?.[stack.length - 1] || null;
+      }
+
+      return grid[location.r]?.[location.c] || null;
+    }
+
+    function blitzSameLocation(a, b) {
+      if (!a || !b || a.kind !== b.kind) {
+        return false;
+      }
+
+      if (a.kind === "foundation") {
+        return a.index === b.index;
+      }
+
+      return a.r === b.r && a.c === b.c;
+    }
+
+
+    function blitzIsRedrawnCard(location) {
+      if (
+        gameMode !== "blitz" ||
+        blitzPhase !== "remove"
+      ) {
+        return false;
+      }
+
+      return Object.values(blitzSwaps).some(
+        swap => blitzSameLocation(swap, location)
+      );
+    }
+
+
+    function blitzIsSwapSelected(location) {
+      if (
+        gameMode !== "blitz" ||
+        blitzPhase !== "swap"
+      ) {
+        return false;
+      }
+
+      return Object.values(blitzSwaps).some(
+        selectedLocation =>
+          blitzSameLocation(
+            selectedLocation,
+            location
+          )
+      );
+    }
+
+    function blitzRedrawSummary() {
+      return SUITS.map(suit => {
+        const original = blitzSwaps[suit]?.original;
+
+        return original || `_${suit}`;
+      }).join(" | ");
+    }
+
+
+    function blitzLeaderboardSetupHtml(swaps, removal) {
+      const redraws = SUITS.map(suit => {
+        const swap = swaps?.[suit];
+
+        const notation =
+          swap?.original || `_${suit}`;
+
+        const foundationClass =
+          swap?.kind === "foundation"
+            ? "blitz-foundation-redraw"
+            : "";
+
+        return `
+          <span class="blitz-setup-token ${foundationClass}">
+            ${escapeHtml(notation)}
+          </span>
+        `;
+      }).join(
+        "<span class='blitz-setup-divider'> · </span>"
+      );
+
+      const removed = removal?.card
+        ? `<s>${escapeHtml(removal.card)}</s>`
+        : "—";
+
+      return `
+        <span class="blitz-setup-display">
+          ${redraws}
+          <span class="blitz-setup-divider"> | </span>
+          <span class="blitz-setup-removed">
+            ${removed}
+          </span>
+        </span>
+      `;
+    }
+
+
+    function blitzRedrawSummaryHtml() {
+      return SUITS.map(suit => {
+        const swap = blitzSwaps[suit];
+        const card = swap?.original || `_${suit}`;
+
+        if (swap?.kind === "foundation") {
+          return `<span class="blitz-foundation-redraw"
+                        title="Redrawn from foundation">
+                    ${escapeHtml(card)}
+                  </span>`;
+        }
+
+        return escapeHtml(card);
+      }).join(" | ");
+    }
+
+    function blitzRedrawSummaryShareText() {
+      return SUITS.map(suit => {
+        const swap = blitzSwaps[suit];
+
+        if (!swap) {
+          return `_${suit}`;
+        }
+
+        return swap.kind === "foundation"
+          ? `${swap.original}*`
+          : swap.original;
+      }).join(" | ");
+    }
+
+
+    function toggleBlitzSwap(location) {
+      if (
+        gameMode !== "blitz" ||
+        blitzPhase !== "swap"
+      ) {
+        return;
+      }
+
+      const card = blitzCardAt(location);
+      if (!card) return;
+
+      const suit = card.suit;
+      const existing = blitzSwaps[suit];
+
+      // Tapping the same choice again
+      // deselects that suit.
+      if (
+        existing &&
+        blitzSameLocation(existing, location)
+      ) {
+        delete blitzSwaps[suit];
+
+      } else {
+        // Only one selection per suit.
+        // A new choice replaces the old one.
+        if (!blitzReserve[suit]?.length) {
+          setMessage(
+            "No unused cards remain for that suit."
+          );
+          return;
+        }
+
+        blitzSwaps[suit] = { ...location };
+      }
+
+      render();
+    }
+
+    function selectBlitzRemoval(r, c) {
+      if (
+        gameMode !== "blitz" ||
+        blitzPhase !== "remove"
+      ) {
+        return;
+      }
+
+      if (!grid[r]?.[c]) return;
+
+      if (
+        blitzRemoval?.r === r &&
+        blitzRemoval?.c === c
+      ) {
+        blitzRemoval = null;
+      } else {
+        blitzRemoval = { r, c };
+      }
+
+      render();
+    }
+
+
+  function requestBlitzSetupConfirmation() {
+    if (gameMode !== "blitz") return;
+
+    const title = document.getElementById("blitzConfirmTitle");
+    const description = document.getElementById("blitzConfirmDescription");
+    const cards = document.getElementById("blitzConfirmCards");
+    const button = document.getElementById("blitzConfirmButton");
+
+    if (blitzPhase === "swap") {
+      const selectedCards = SUITS
+        .filter(suit => blitzSwaps[suit])
+        .map(suit => {
+          const location = blitzSwaps[suit];
+          const card = blitzCardAt(location);
+
+          if (!card) return "";
+
+          const redClass = isRed(card)
+            ? "blitz-confirm-red"
+            : "";
+
+          const source =
+            location.kind === "foundation"
+              ? "Foundation"
+              : "Grid";
+
+          return `
+            <div class="blitz-confirm-card">
+              <strong class="${redClass}">
+                ${escapeHtml(cardText(card))}
+              </strong>
+              <small>${source}</small>
+            </div>
+          `;
+        })
+        .filter(Boolean);
+
+      if (selectedCards.length) {
+        title.textContent = "Confirm Redraws?";
+
+        description.textContent =
+          "These cards will be permanently replaced.";
+
+        cards.innerHTML = selectedCards.join("");
+
+        button.textContent = "Confirm Redraws";
+      } else {
+        title.textContent = "Skip Redraws?";
+
+        description.textContent =
+          "You haven't selected any cards to redraw. Continue to card removal?";
+
+        cards.innerHTML =
+          "<span class='blitz-confirm-empty'>No cards selected</span>";
+
+        button.textContent = "Continue";
+      }
+
+    } else if (blitzPhase === "remove") {
+      if (!blitzRemoval) {
+        setMessage("Select a grid card to remove first.");
+        return;
+      }
+
+      const { r, c } = blitzRemoval;
+      const card = grid[r]?.[c];
+
+      if (!card) {
+        setMessage("That card is no longer available.");
+        return;
+      }
+
+      const redClass = isRed(card)
+        ? "blitz-confirm-red"
+        : "";
+
+      const notation = escapeHtml(cardText(card));
+
+      title.textContent = `Remove ${cardText(card)}?`;
+
+      description.textContent =
+        "This card will be permanently discarded, creating your first open grid space. Your Blitz game will begin.";
+
+      cards.innerHTML = `
+        <div class="blitz-confirm-card">
+          <strong class="${redClass}">
+            ${notation}
+          </strong>
+          <small>Removed Card</small>
+        </div>
+      `;
+
+      button.textContent = "Remove & Play";
+
+    } else {
+      return;
+    }
+
+    document.getElementById(
+      "blitzConfirmModal"
+    ).classList.add("open");
+  }
+
+  function closeBlitzConfirmation() {
+    document.getElementById(
+      "blitzConfirmModal"
+    ).classList.remove("open");
+  }
+
+  function confirmBlitzSetup() {
+    const modal = document.getElementById("blitzConfirmModal");
+
+    if (!modal.classList.contains("open")) {
+      return;
+    }
+
+    closeBlitzConfirmation();
+
+    // Apply the existing Blitz setup logic.
+    advanceBlitzSetup();
+  }
+
+
+    function advanceBlitzSetup() {
+      if (gameMode !== "blitz" || runCompleted) {
+        return;
+      }
+
+      // -------------------------
+      // Phase 1: Redraw cards
+      // -------------------------
+      if (blitzPhase === "swap") {
+        const choices = Object.entries(blitzSwaps);
+
+        // Validate all selections before
+        // changing any cards.
+        for (const [suit, location] of choices) {
+          const card = blitzCardAt(location);
+
+          if (
+            !card ||
+            card.suit !== suit ||
+            !blitzReserve[suit]?.length
+          ) {
+            setMessage(
+              "Unable to redraw that card."
+            );
+            return;
+          }
+        }
+
+        // Perform all chosen redraws.
+        for (const [suit, location] of choices) {
+          const original = blitzCardAt(location);
+          const replacement =
+            blitzReserve[suit].shift();
+
+          if (location.kind === "foundation") {
+            const stack = foundations[location.index];
+
+            stack[stack.length - 1] = replacement;
+          } else {
+            grid[location.r][location.c] =
+              replacement;
+          }
+
+          // Preserve both cards for
+          // future results and analysis.
+          blitzSwaps[suit] = {
+            ...location,
+            original: cardText(original),
+            replacement: cardText(replacement)
+          };
+
+          log(
+            `Blitz redraw: ${cardText(original)} → ` +
+            `${cardText(replacement)}`
+          );
+        }
+
+        blitzPhase = "remove";
+        selected = null;
+
+        render();
+        setMessage(
+          "Redraws complete. Choose one grid card to remove."
+        );
+        return;
+      }
+
+      // -------------------------
+      // Phase 2: Remove one card
+      // -------------------------
+      if (blitzPhase === "remove") {
+        if (!blitzRemoval) {
+          setMessage(
+            "Choose one grid card to remove."
+          );
+          return;
+        }
+
+        const { r, c } = blitzRemoval;
+        const removed = grid[r]?.[c];
+
+        if (!removed) return;
+
+        grid[r][c] = null;
+
+        // Preserve the selected position
+        // and discarded card.
+        blitzRemoval = {
+          r,
+          c,
+          card: cardText(removed)
+        };
+
+        log(
+          `Blitz removal: ${cardText(removed)} ` +
+          `from ${coordText(r, c)}`
+        );
+
+        blitzPhase = "play";
+
+        selected = null;
+        history = [];
+        undoSnapshot = null;
+        undoAvailable = false;
+
+        render();
+
+        setMessage(
+          "Blitz started! Clear the remaining 15 cards."
+        );
+      }
+    }
+
+
+    function renderBlitzSetup() {
+      const panel =
+        document.getElementById("blitzSetupPanel");
+
+      if (!panel) return;
+
+      const isSetup =
+        gameMode === "blitz" &&
+        blitzPhase !== "play";
+
+      panel.style.display = isSetup ? "" : "none";
+
+      document
+        .getElementById("soloGameLayout")
+        ?.classList.toggle("blitz-prep", isSetup);
+
+      if (!isSetup) return;
+
+      const isSwap = blitzPhase === "swap";
+
+      const title =
+        document.getElementById("blitzSetupTitle");
+
+      const instructions =
+        document.getElementById("blitzSetupInstructions");
+
+      const button =
+        document.getElementById("blitzSetupButton");
+
+      const suitChoices =
+        document.getElementById("blitzSuitSelections");
+
+      document
+        .getElementById("blitzPhaseSwapStep")
+        .classList.toggle("active", isSwap);
+
+      document
+        .getElementById("blitzPhaseRemoveStep")
+        .classList.toggle("active", !isSwap);
+
+      if (isSwap) {
+        const count = Object.keys(blitzSwaps).length;
+
+        title.textContent = "Choose your redraws";
+
+        instructions.textContent =
+          "Select up to one card of each suit to replace with the next card in the pile of the same suit.";
+
+        suitChoices.style.display = "grid";
+
+        for (const suit of SUITS) {
+          const indicator = suitChoices.querySelector(
+            `[data-blitz-suit="${suit}"]`
+          );
+
+          if (!indicator) continue;
+
+          const selection = blitzSwaps[suit];
+
+          const card = selection
+            ? blitzCardAt(selection)
+            : null;
+
+          indicator.textContent = card
+            ? cardText(card)
+            : `_${suit}`;
+
+          indicator.classList.toggle(
+            "is-selected",
+            !!selection
+          );
+        }
+
+        button.textContent = count
+          ? `Redraw ${count} Card${count === 1 ? "" : "s"}`
+          : "Skip Redraws";
+
+        button.disabled = false;
+
+        } else if (blitzPhase === "remove") {
+          title.textContent = "Create your opening";
+
+          instructions.textContent =
+            "Choose one grid card to remove. " +
+            "Its square becomes your first open space. ";
+
+          suitChoices.style.display = "none";
+
+          const card = blitzRemoval
+            ? grid[blitzRemoval.r]?.[blitzRemoval.c]
+            : null;
+
+          button.textContent = card
+            ? "Remove Card & Play"
+            : "Select a Card";
+
+          button.disabled = !card;
+        }
+    }
+
+
+
     function newGame() {
       loadedSoloMode = gameMode;
       if (
@@ -14321,7 +16352,9 @@ async function leaveInactiveVersusMatch() {
       if (mode === "random") {
         return "entropy.run.random";
       }
-
+      if (mode === "blitz") {
+        return `entropy.run.blitz.${currentDailySeed()}`;
+      }
       return null;
     }
 
@@ -14417,7 +16450,21 @@ async function leaveInactiveVersusMatch() {
             );
           }
         }
-        restore(saved);
+
+        if (
+          mode === "blitz" &&
+          parsed.blitzPlayerId &&
+          parsed.blitzPlayerId !== currentPlayer?.id
+        ) {
+          return false;
+        }
+
+        restore(saved, mode !== "blitz");
+
+        if (mode === "blitz") {
+          return true;
+        }
+
 
         if (!parsed.soloRunId) {
           saveActiveRun();
@@ -14729,7 +16776,13 @@ async function switchGameMode(mode) {
     setMessage("📅 Daily Shuffle");
 
     await reconcileCurrentDailyRun();
-  } else {
+
+  } else if (mode === "blitz") {
+    setMessage("⚡ Daily Blitz");
+
+    await reconcileCurrentBlitzRun();
+
+  } else if (mode === "random") {
     setMessage("🎲 Random Shuffle");
 
     if (!loadActiveRun("random")) {
@@ -14830,6 +16883,13 @@ function updateGameModeView() {
       "active",
       gameMode === "versus"
     );
+
+  document
+  .getElementById("blitzModeBtn")
+  ?.classList.toggle(
+    "active",
+    gameMode === "blitz"
+  );
 }
 
     function snapshot(includeStreaks = false) {
@@ -14850,6 +16910,16 @@ function updateGameModeView() {
         entropyProfile,
         firstPlacement,
         gameMode,
+        blitzPhase,
+        blitzReserve,
+        blitzSwaps,
+        blitzRemoval,
+        blitzSeed,
+        blitzRecoveredSummaryOnly,
+        blitzPlayerId:
+          gameMode === "blitz"
+            ? currentPlayer?.id || null
+            : null,
         dailySeed: gameMode === "daily" ? currentDailySeed() : null,
         randomSeed: gameMode === "random" ? activeRandomSeed : null,
         randomSeedMode: gameMode === "random" ? randomSeedMode : null
@@ -14862,7 +16932,58 @@ function updateGameModeView() {
       return JSON.stringify(state);
     }
 
+
+    function prepareBlitzStreakForDate(
+      seed = currentDailySeed(),
+      markStarted = false
+    ) {
+      const lastStarted =
+        profileStats.blitzLastStartedSeed;
+
+      const lastCompleted =
+        profileStats.blitzLastCompletedSeed;
+
+      let changed = false;
+
+      // An older Blitz was started but
+      // never completed. Break its streak.
+      if (
+        lastStarted &&
+        lastStarted < seed &&
+        lastCompleted !== lastStarted
+      ) {
+        profileStats.blitzActiveStreak = 0;
+        profileStats.blitzLastStartedSeed = null;
+        changed = true;
+      }
+
+      // Record the date when the player makes
+      // their first foundation placement.
+      if (
+        markStarted &&
+        profileStats.blitzLastStartedSeed !== seed
+      ) {
+        profileStats.blitzLastStartedSeed = seed;
+        changed = true;
+      }
+
+      if (changed) {
+        saveProfileStats();
+        updatePlayerLeaderboardStats();
+      }
+    }
+
+
     function streakSnapshot() {
+      if (gameMode === "blitz") {
+        return {
+          blitzActiveStreak:
+            profileStats.blitzActiveStreak || 0,
+
+          blitzBestStreak:
+            profileStats.blitzBestStreak || 0
+        };
+      }
       if (gameMode === "daily") {
         return {
           currentDailyPerfectStreak:
@@ -14881,7 +17002,18 @@ function updateGameModeView() {
 
     function restoreStreakSnapshot(streaks, mode) {
       if (!streaks) return;
+      if (
+        mode === "blitz" &&
+        "blitzActiveStreak" in streaks
+      ) {
+        profileStats.blitzActiveStreak =
+          streaks.blitzActiveStreak || 0;
 
+        profileStats.blitzBestStreak =
+          streaks.blitzBestStreak || 0;
+
+        saveProfileStats();
+      }
       if (
         mode === "daily" &&
         "currentDailyPerfectStreak" in streaks
@@ -14906,9 +17038,18 @@ function updateGameModeView() {
       }
     }
 
-    function restore(state) {
+    function restore(state, shouldRestoreStreaks = true) {
       const s = JSON.parse(state);
       loadedSoloMode = s.gameMode || gameMode;
+      blitzPhase = s.blitzPhase || "swap";
+      blitzReserve = s.blitzReserve || {};
+      blitzSwaps = s.blitzSwaps || {};
+      blitzRemoval = s.blitzRemoval || null;
+      blitzRecoveredSummaryOnly =
+        !!s.blitzRecoveredSummaryOnly;
+      blitzSeed =
+        s.blitzSeed ||
+        (s.gameMode === "blitz" ? currentDailySeed() : null);
       drawPile = s.drawPile;
       grid = s.grid;
       foundations = s.foundations;
@@ -14925,10 +17066,12 @@ function updateGameModeView() {
         crypto.randomUUID();
       usedUnlimitedUndoThisRun = s.usedUnlimitedUndoThisRun ?? false;
       entropyProfile = s.entropyProfile || {};
-      restoreStreakSnapshot(
-        s.streaks,
-        s.gameMode || gameMode
-      );
+      if (shouldRestoreStreaks) {
+        restoreStreakSnapshot(
+          s.streaks,
+          s.gameMode || gameMode
+        );
+      }
       render();
     }
 
@@ -14947,7 +17090,9 @@ function updateGameModeView() {
 
       if (!label || !toggle) return;
 
-      const isDaily = gameMode === "daily";
+      const isDaily =
+        gameMode === "daily" ||
+        gameMode === "blitz";
       const challenge = isDaily || undoMode === "challenge";
 
       label.textContent = challenge ? "Challenge" : "Unlimited";
@@ -14980,8 +17125,13 @@ function updateGameModeView() {
       }
 
       function toggleUndoMode() {
-        if (gameMode === "daily") {
-          setMessage("Only challenge mode is available for Daily Shuffles.");
+        if (
+          gameMode === "daily" ||
+          gameMode === "blitz"
+        ) {
+          setMessage(
+            "Daily modes use Challenge Undo."
+          );
           return;
         }
         undoMode =
@@ -15057,7 +17207,9 @@ function updateGameModeView() {
         );
 
         clearUndo();
-
+        if (gameMode === "blitz") {
+          updatePlayerLeaderboardStats();
+        }
 
         recordSoloRunAction({
           type:
@@ -15161,6 +17313,22 @@ function updateGameModeView() {
     }
 
     function clickCell(r, c) {
+      if (
+        gameMode === "blitz" &&
+        blitzPhase !== "play"
+      ) {
+        if (blitzPhase === "swap") {
+          toggleBlitzSwap({
+            kind: "grid",
+            r,
+            c
+          });
+        } else if (blitzPhase === "remove") {
+          selectBlitzRemoval(r, c);
+        }
+
+        return;
+      }
       const clickedCard = grid[r][c];
 
       // If nothing is selected, select a card if present.
@@ -15273,17 +17441,85 @@ function updateGameModeView() {
       return isLegalVirtualMove(card, fromR, fromC, dest.r, dest.c);
     }
 
+
+    function openFoundationPeek(i) {
+      const stack = foundations[i] || [];
+      const foundationName = ["A", "B", "C", "D"][i];
+
+      document.getElementById(
+        "foundationPeekTitle"
+      ).textContent = `Foundation ${foundationName}`;
+
+      document.getElementById(
+        "foundationPeekCount"
+      ).textContent =
+        `${stack.length} ${stack.length === 1 ? "card" : "cards"}`;
+
+      const flow = document.getElementById(
+        "foundationPeekFlow"
+      );
+
+      if (!stack.length) {
+        flow.innerHTML =
+          "<span class='foundation-peek-empty'>No cards placed yet.</span>";
+      } else {
+        flow.innerHTML = stack.map((card, index) => {
+          const colorClass =
+            isRed(card) ? "foundation-peek-red" : "";
+
+          const arrow = index > 0
+            ? "<span class='foundation-peek-arrow'>•</span>"
+            : "";
+
+          return `
+            <span class="foundation-peek-part">
+              ${arrow}
+              <span class="${colorClass}">
+                ${escapeHtml(cardText(card))}
+              </span>
+            </span>
+          `;
+        }).join("");
+      }
+
+      document.getElementById(
+        "foundationPeekModal"
+      ).classList.add("open");
+    }
+
+    function closeFoundationPeek() {
+      document.getElementById(
+        "foundationPeekModal"
+      ).classList.remove("open");
+    }
+
+
     function clickFoundation(i) {
+      if (
+        gameMode === "blitz" &&
+        blitzPhase !== "play"
+      ) {
+        if (blitzPhase === "swap") {
+          toggleBlitzSwap({
+            kind: "foundation",
+            index: i
+          });
+        }
+
+        return;
+      }
+
+
+      if (!selected) {
+        openFoundationPeek(i);
+        return;
+      }
+      if (runCompleted) return;
       const fromR =
         selected.r;
 
       const fromC =
         selected.c;
-      if (runCompleted) return;
-      if (!selected) {
-        setMessage("Select a grid card first, then choose a foundation.");
-        return;
-      }
 
       const card = grid[selected.r][selected.c];
       if (!card) return;
@@ -15291,7 +17527,12 @@ function updateGameModeView() {
       if (!canMoveToFoundation(card, selected.r, selected.c, i)) {
         return;
       }
-
+      if (gameMode === "blitz") {
+        prepareBlitzStreakForDate(
+          blitzSeed || currentDailySeed(),
+          true
+        );
+      }
       saveUndoSnapshot();
 
       const fromNotation = coordText(selected.r, selected.c);
@@ -15397,6 +17638,27 @@ function updateGameModeView() {
           saveRandomStats();
         }
       }
+
+
+      if (gameMode === "blitz") {
+        if (entropy === 0) {
+          profileStats.blitzActiveStreak =
+            (profileStats.blitzActiveStreak || 0) + 1;
+
+          profileStats.blitzBestStreak =
+            Math.max(
+              profileStats.blitzBestStreak || 0,
+              profileStats.blitzActiveStreak
+            );
+
+        } else {
+          profileStats.blitzActiveStreak = 0;
+        }
+
+        saveProfileStats();
+        updatePlayerLeaderboardStats();
+      }
+
 
       if (
         gameMode === "daily" &&
@@ -15703,6 +17965,12 @@ gain.gain.exponentialRampToValueAtTime(
     }
 
     function startDrag(event) {
+      if (
+        gameMode === "blitz" &&
+        blitzPhase !== "play"
+      ) {
+        return;
+      }
       // Prevent mobile page scrolling only when the gesture begins on a card.
       event.preventDefault();
       event.stopPropagation();
@@ -15931,17 +18199,31 @@ gain.gain.exponentialRampToValueAtTime(
       }
     }
 
+
     function displayCurrentStreak() {
-      return gameMode === "daily"
-        ? profileStats.currentDailyPerfectStreak || 0
-        : randomStats.currentPerfectStreak || 0;
+      if (gameMode === "blitz") {
+        return profileStats.blitzActiveStreak || 0;
+      }
+
+      if (gameMode === "daily") {
+        return profileStats.currentDailyPerfectStreak || 0;
+      }
+
+      return randomStats.currentPerfectStreak || 0;
     }
 
     function displayBestStreak() {
-      return gameMode === "daily"
-        ? profileStats.bestDailyPerfectStreak || 0
-        : randomStats.bestPerfectStreak || 0;
+      if (gameMode === "blitz") {
+        return profileStats.blitzBestStreak || 0;
+      }
+
+      if (gameMode === "daily") {
+        return profileStats.bestDailyPerfectStreak || 0;
+      }
+
+      return randomStats.bestPerfectStreak || 0;
     }
+
 
     function render() {
       const gridEl = document.getElementById("grid");
@@ -15954,6 +18236,17 @@ gain.gain.exponentialRampToValueAtTime(
               `📅 DAILY SHUFFLE • ${formattedDailyDate()}`;
             boardModeLabel.classList.remove("copyable-label");
             boardModeLabel.onclick = null;
+
+          } else if (gameMode === "blitz") {
+            boardModeLabel.textContent =
+              `⚡ DAILY BLITZ • ${formattedDailyDate()}`;
+
+            boardModeLabel.classList.remove(
+              "copyable-label"
+            );
+
+            boardModeLabel.onclick = null;
+
           } else {
             boardModeLabel.textContent = randomShuffleLabel();
             boardModeLabel.classList.add("copyable-label");
@@ -15968,9 +18261,23 @@ gain.gain.exponentialRampToValueAtTime(
         const selectedCard = selected ? grid[selected.r][selected.c] : null;
         const foundationLegal = !!(selectedCard && canMoveToFoundation(selectedCard, selected.r, selected.c, i));
         const foundationIsLight = (i + 1) % 2 === 0;
+        const blitzRedrawn =
+          blitzIsRedrawnCard({
+            kind: "foundation",
+            index: i
+          });
         return `
-          <div class="slot ${foundationIsLight ? "light-square" : "dark-square"} ${foundationLegal ? "legal" : ""}" data-foundation="${i}" onclick="clickFoundation(${i})">
-            ${top ? renderCard(top) : `<div>${coordText(-1, i)}<br>Open</div>`}
+          <div class="slot ${foundationIsLight ? "light-square" : "dark-square"} ${foundationLegal ? "legal" : ""} ${blitzRedrawn ? "blitz-redrawn-card" : ""}" data-foundation="${i}" onclick="clickFoundation(${i})">
+          ${top
+            ? renderCard(
+                top,
+                blitzIsSwapSelected({
+                  kind: "foundation",
+                  index: i
+                })
+              )
+            : `<div>${coordText(-1, i)}<br>Open</div>`
+            }
           </div>
         `;
       }).join("");
@@ -15997,13 +18304,50 @@ gain.gain.exponentialRampToValueAtTime(
             }
             clickCell(r, c);
           };
-          cell.innerHTML = card ? renderCard(card, isSel) : "";
-          if (card) {
-            const cardEl = cell.querySelector(".card");
-            cardEl.dataset.row = r;
-            cardEl.dataset.col = c;
-            cardEl.addEventListener("pointerdown", startDrag);
-          }
+          const blitzSwapSelected =
+            blitzIsSwapSelected({
+              kind: "grid",
+              r,
+              c
+            });
+
+          const blitzRemoveSelected =
+            gameMode === "blitz" &&
+            blitzPhase === "remove" &&
+            blitzRemoval?.r === r &&
+            blitzRemoval?.c === c;
+
+          cell.classList.toggle(
+            "blitz-remove-selected",
+            blitzRemoveSelected
+          );
+          cell.classList.toggle(
+            "blitz-redrawn-card",
+            blitzIsRedrawnCard({
+              kind: "grid",
+              r,
+              c
+            })
+          );
+
+          cell.innerHTML = card
+            ? renderCard(
+                card,
+                isSel || blitzSwapSelected
+              )
+            : "";
+            if (
+              card &&
+              !(
+                gameMode === "blitz" &&
+                blitzPhase !== "play"
+              )
+            ) {
+              const cardEl = cell.querySelector(".card");
+              cardEl.dataset.row = r;
+              cardEl.dataset.col = c;
+              cardEl.addEventListener("pointerdown", startDrag);
+            }
           gridEl.appendChild(cell);
         }
       }
@@ -16014,7 +18358,7 @@ gain.gain.exponentialRampToValueAtTime(
       document.getElementById("drawCount").onclick = openDrawPileModal;
       document.getElementById("currentStreak").textContent = displayCurrentStreak();
       document.getElementById("runBestStreak").textContent = displayBestStreak();
-      document.getElementById("foundationCards").textContent = `${completedFoundationCardCount()} / 52`;
+      document.getElementById("foundationCards").textContent = `${completedFoundationCardCount()} / ${gameMode === "blitz" ? 19 : 52}`;
       document.getElementById("currentStreakLabel").textContent =
         gameMode === "daily" ? "+0 Streak" : "+0 Streak";
 
@@ -16025,7 +18369,7 @@ gain.gain.exponentialRampToValueAtTime(
 
 
       document.getElementById("mobileScore").textContent = score;
-      document.getElementById("mobileCards").textContent = `${completedFoundationCardCount()} / 52`;
+      document.getElementById("mobileCards").textContent = `${completedFoundationCardCount()} / ${gameMode === "blitz" ? 19 : 52}`;
       document.getElementById("mobileStreak").textContent = displayCurrentStreak();
       document.getElementById("mobileBestStreak").textContent = displayBestStreak();
       document.getElementById("mobileMoves").textContent = moves;
@@ -16041,12 +18385,17 @@ gain.gain.exponentialRampToValueAtTime(
         button.classList.toggle("button-muted", unavailable);
       });
 
+
       document.querySelectorAll(".new-game-btn").forEach(button => {
-        button.classList.toggle("button-muted", gameMode === "daily");
+        button.classList.toggle(
+          "button-muted",
+          gameMode === "daily" || gameMode === "blitz"
+        );
       });
 
+
       const shareLabel =
-        completedFoundationCardCount() === 52
+        runCompleted
           ? "Copy Results"
           : "Copy State";
 
@@ -16058,7 +18407,38 @@ gain.gain.exponentialRampToValueAtTime(
       logEl.innerHTML = logEntries.map(e => `<div class="log-entry">${e}</div>`).join("");
       logEl.scrollTop = logEl.scrollHeight;
 
+      // Blitz has no draw pile, but streaks are visible.
+      for (const id of ["drawCount", "mobileDrawPile"]) {
+        const element = document.getElementById(id);
+
+        const wrapper =
+          element?.closest(".stat") ||
+          element?.parentElement;
+
+        if (wrapper) {
+          wrapper.style.display =
+            gameMode === "blitz" ? "none" : "";
+        }
+      }
+      renderBlitzSetup();
       updateGameModeView();
+
+      // Show streak statistics in Blitz,
+      // but keep its nonexistent draw pile hidden.
+
+      const mobileStreakRow = document
+        .getElementById("mobileStreak")
+        ?.closest(".hud-row");
+
+      if (mobileStreakRow) {
+        mobileStreakRow.style.gridTemplateColumns =
+          gameMode === "blitz"
+            ? "repeat(2, minmax(0, 1fr))"
+            : "";
+
+        mobileStreakRow.style.removeProperty("display");
+      }
+
       saveActiveRun();
     }
 
@@ -16090,6 +18470,12 @@ gain.gain.exponentialRampToValueAtTime(
     }
 
     function shareHeaderLines() {
+      if (gameMode === "blitz") {
+        return [
+          "SolEntropy | Daily Blitz",
+          formatSeedDate(currentDailySeed())
+        ];
+      }
       if (gameMode === "daily") {
         return [
           "SolEntropy | Daily Shuffle",
@@ -18730,7 +21116,6 @@ function launchVersusConfetti() {
         ...shareHeaderLines(),
         "",
         `Entropy: ${score}`,
-        `Entropy Path: ${entropyProfileText()}`,
         `Foundation Cards: ${completedFoundationCardCount()} / 52`,
         "",
         "Board State:",
@@ -18745,6 +21130,17 @@ function launchVersusConfetti() {
     }
 
     function buildResultsText() {
+      if (gameMode === "blitz") {
+        return [
+          ...shareHeaderLines(),
+          "",
+          `Final Entropy: ${score}`,
+          `Moves: ${moves}`,
+          `Redrawn: ${blitzRedrawSummaryShareText()}`,
+          `Removed: ${blitzRemoval?.card || "—"}`,
+          "beblagg.com/solentropy"
+        ].join("\n");
+      }
       const foundationTops = foundations
         .map(stack => {
           const top = stack[stack.length - 1];
@@ -18756,11 +21152,16 @@ function launchVersusConfetti() {
         ...shareHeaderLines(),
         "",
         `Final Entropy: ${score}`,
-        `Entropy Path: ${entropyProfileText()}`,
         // `Foundation Cards: ${completedFoundationCardCount()} / 52`,
         // `Foundations: ${foundationTops}`,
         `Moves: ${moves}`,
         `First: ${firstPlacement || "—"}`,
+        ...(gameMode === "blitz"
+        ? [
+            `Redrawn: ${blitzRedrawSummary()}`,
+            `Removed: ${blitzRemoval?.card || "—"}`
+          ]
+        : []),
         ...(gameMode === "daily" ? [] : [`Undo: ${runUndoModeText()}`]),
         'beblagg.com/solentropy'
       ].join("\n");
@@ -18781,7 +21182,10 @@ function launchVersusConfetti() {
     }
 
     function effectiveUndoMode() {
-      return gameMode === "daily"
+      return (
+        gameMode === "daily" ||
+        gameMode === "blitz"
+      )
         ? "challenge"
         : undoMode;
     }
@@ -18887,8 +21291,13 @@ async function copyProfileStats() {
     .join("\n");
 }
 
-    async function copyResults() {
-      const complete = completedFoundationCardCount() === 52;
+  async function copyResults() {
+    const target =
+      gameMode === "blitz" ? 19 : 52;
+
+    const complete =
+      runCompleted &&
+      completedFoundationCardCount() === target;
       const text = complete
         ? buildResultsText()
         : buildProgressText();
@@ -18992,6 +21401,35 @@ async function copyProfileStats() {
           : "Run Complete";
 
       const statsEl = document.getElementById("completionStats");
+
+
+      if (gameMode === "blitz") {
+        title.textContent = "Blitz Complete! ⚡";
+
+        statsEl.innerHTML =
+          "<div class='mini-stat'>" +
+            "<span>Final Entropy</span>" +
+            "<strong>" + score + "</strong>" +
+          "</div>" +
+          "<div class='mini-stat'>" +
+            "<span>Moves</span>" +
+            "<strong>" + moves + "</strong>" +
+          "</div>" +
+          "<div class='mini-stat'>" +
+            "<span>Cards Redrawn</span>" +
+            "<strong>" + blitzRedrawSummaryHtml() + "</strong>" +
+          "</div>" +
+          "<div class='mini-stat'>" +
+            "<span>Removed Card</span>" +
+            "<strong>" + (blitzRemoval?.card || "—") + "</strong>" +
+          "</div>";
+
+        document
+          .getElementById("completionModal")
+          .classList.add("open");
+
+        return;
+      }
 
       if (gameMode === "daily") {
         statsEl.innerHTML = `
@@ -19170,6 +21608,9 @@ function closeCompletionModal() {
           newGame();
         }
 
+      } else if (gameMode === "blitz") {
+        await reconcileCurrentBlitzRun();
+
       } else if (gameMode === "versus") {
         versusScreen = "lobby";
 
@@ -19227,6 +21668,7 @@ function closeCompletionModal() {
 
         syncPendingDailyResults();
         syncPendingSoloRuns();
+        syncPendingBlitzResults();
         refreshVersusAfterResume();
 
       }
@@ -19238,7 +21680,7 @@ function closeCompletionModal() {
       () => {
 
         reconcileCurrentDailyRun();
-
+        reconcileCurrentBlitzRun();
         refreshVersusAfterResume();
 
       }
@@ -19250,7 +21692,7 @@ function closeCompletionModal() {
       () => {
 
         reconcileCurrentDailyRun();
-
+        reconcileCurrentBlitzRun();
         refreshVersusAfterResume();
 
       }
@@ -19264,7 +21706,7 @@ function closeCompletionModal() {
         if (!document.hidden) {
 
           reconcileCurrentDailyRun();
-
+          reconcileCurrentBlitzRun();
           refreshVersusAfterResume();
 
         }
@@ -20329,6 +22771,15 @@ function closeCompletionModal() {
 
           <br><br>
 
+          <strong>Daily Blitz ⚡</strong><br>
+          A shorter daily challenge requiring just 15 foundation placements,
+          a customizable starting setup, and no draw pile.<br><br>
+
+          Redraw cards, remove one to create an opening,
+          then clear the grid with as little Entropy as possible.
+
+          <br><br>
+
           <strong>Random 🎲</strong><br>
           Play as many games as you want.<br><br>
 
@@ -20337,6 +22788,43 @@ function closeCompletionModal() {
           code so friends can play the same shuffle.
         `
       },
+
+
+      {
+        key: "blitz",
+        title: "⚡ Daily Blitz",
+        body: `
+          A faster daily version of SolEntropy with
+          <strong>15 foundation placements</strong>
+          and no draw pile.<br><br>
+
+          Every player gets the same shuffle
+          each day, with three steps:
+
+          <br><br>
+
+          <div class="tutorial-example">
+            <strong>1. REDRAW</strong><br>
+            Choose up to one card of each suit to
+            replace with a new card of that suit.
+            You can redraw grid or Foundation cards.
+
+            <br><br>
+
+            <strong>2. REMOVE</strong><br>
+            Choose one grid card to discard.
+            This creates your first open space.
+
+            <br><br>
+
+            <strong>3. PLAY</strong><br>
+            Move cards using the normal chess-inspired
+            movement rules, placing all 15 remaining
+            grid cards onto the Foundations.
+          </div>
+        `
+      },
+
 
       {
         key: "versus",
@@ -23087,7 +25575,7 @@ async function startTutorialVersusDemo() {
     if (tutorialIndex === 6) {
       startTutorialBackRowDemo();
     }
-    if (tutorialIndex === 9) {
+    if (tutorialIndex === 10) {
       startTutorialVersusDemo();
     }
     }
